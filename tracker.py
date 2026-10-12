@@ -1,7 +1,7 @@
 
-# Project: Expense Tracker - Installment 2
+# Project: Expense Tracker - Installment 3
 # Author: Tyshan Wayne F. Pulusan
-# Description: Records two expenses and displays their total and average.
+# Description: Tracks two expenses and calculates tax and budget status.
 
 print("=" * 40)
 print("EXPENSE TRACKER".center(40))
@@ -11,25 +11,35 @@ print("=" * 40)
 name = input("Enter your name: ")
 print(f"\nWelcome, {name}! Let's log two expenses.\n")
 
-item1 = input("Enter the first expense item: ")
-amount1 = float(input("Enter the amount: "))
+subtotal = 0
 
-item2 = input("Enter the second expense item: ")
-amount2 = float(input("Enter the amount: "))
+item1 = input("First expense? ")
+amount1 = float(input("Amount? "))
+subtotal = subtotal + amount1
 
-total = amount1 + amount2
-average = total / 2
+item2 = input("Second expense? ")
+amount2 = float(input("Amount? "))
+subtotal = subtotal + amount2
+
+tax_percent = int(input("Tax rate %? "))
+tax = subtotal * (tax_percent / 100)
+average = subtotal / 2
+total = subtotal + tax
+
+budget = float(input("Your budget? "))
+over_budget = total > budget
+left = budget - total
 
 print("-" * 40)
-print("SUMMARY".center(40))
-print("-" * 40)
-print(f"Item 1:       {item1}")
-print(f"Amount 1:     {amount1:.2f}")
-print(f"Item 2:       {item2}")
-print(f"Amount 2:     {amount2:.2f}")
-print(f"Total spent:  {total:.2f}")
-print(f"Average:      {average:.2f}")
+print("SUMMARY")
+print(f"  - {item1}:\t${amount1}")
+print(f"  - {item2}:\t${amount2}")
+print(f"Subtotal:\t${subtotal}")
+print(f"Average:\t${average}")
+print(f"Tax ({tax_percent:.1f}%):\t${tax}")
+print(f"Grand total:\t${total}")
+print(f"Over budget?\t{over_budget}")
+print(f"Left in budget:\t${left}")
 print("-" * 40)
 
-print("Made by: Tyshan Wayne Pulusan | Installment 2")
-print("=" * 40)
+print(f"Made by: Tyshan Wayne Pulusan | Installment 3")
